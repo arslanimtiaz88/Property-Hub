@@ -30,8 +30,8 @@ A full-stack property management platform built with **Core PHP 8, PDO, MySQL, B
    define('DB_NAME', 'propertyhub');
    define('DB_USER', 'root');
    define('DB_PASS', ''); // default XAMPP MySQL password is empty
-   define('BASE_URL', 'http://localhost/propertyhub/'); // update if your folder name differs
    ```
+   The site's base URL is detected automatically from the request, so it works whatever host or subfolder you install it under — no manual editing needed.
 7. **Open the project in your browser**:
    ```
    http://localhost/propertyhub/

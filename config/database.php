@@ -10,11 +10,23 @@ define('DB_NAME', 'propertyhub');
 define('DB_USER', 'root');
 define('DB_PASS', ''); // default XAMPP MySQL password is empty
 
-// Base URL of the project - update if your folder name differs
-define('BASE_URL', 'http://localhost/propertyhub/');
-
 // Absolute filesystem path to the project root (used for uploads etc.)
 define('ROOT_PATH', dirname(__DIR__));
+
+// Base URL of the project - auto-detected from the current request so
+// links, assets and AJAX calls work under any host/domain or install
+// subfolder, instead of being pinned to one hardcoded local address.
+$scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https')
+    ? 'https://' : 'http://';
+$host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$docRoot = isset($_SERVER['DOCUMENT_ROOT']) ? rtrim(str_replace('\\', '/', $_SERVER['DOCUMENT_ROOT']), '/') : '';
+$webRootPath = str_replace('\\', '/', ROOT_PATH);
+$basePath = ($docRoot !== '' && strpos($webRootPath, $docRoot) === 0)
+    ? trim(substr($webRootPath, strlen($docRoot)), '/')
+    : '';
+define('BASE_URL', $scheme . $host . '/' . ($basePath !== '' ? $basePath . '/' : ''));
+unset($scheme, $host, $docRoot, $webRootPath, $basePath);
 
 try {
     $pdo = new PDO(
